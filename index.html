@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cosmic Horizon — Matrix Widget</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="widget-root">
+    <div id="loading">
+      <div class="spinner"></div>
+      <p>Connecting to Cosmic Horizon...</p>
+    </div>
+    <div id="error" style="display:none">
+      <p class="error-text"></p>
+      <button id="retry-btn">Retry</button>
+    </div>
+    <iframe id="game-frame" style="display:none" sandbox="allow-scripts allow-same-origin allow-popups allow-forms" allowfullscreen></iframe>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
