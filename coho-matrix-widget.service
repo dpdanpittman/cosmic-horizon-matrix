@@ -4,9 +4,10 @@ After=network.target
 
 [Service]
 Type=simple
-User=zaphod-beeblebox
-WorkingDirectory=/home/zaphod-beeblebox/src/cosmic-horizon-matrix
-ExecStart=/home/zaphod-beeblebox/.nvm/versions/node/v22.17.1/bin/serve dist -l 4200 -s
+# Set User, WorkingDirectory and the path to `serve` for your host before installing.
+User=<user>
+WorkingDirectory=/path/to/cosmic-horizon-matrix
+ExecStart=/path/to/serve dist -l 4200 -s
 Restart=always
 
 [Install]
