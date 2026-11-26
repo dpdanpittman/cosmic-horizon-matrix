@@ -1,4 +1,5 @@
 import type { IOpenIDCredentials } from "matrix-widget-api";
+import { buildGameUrl as buildGameUrlFor } from "./game-url";
 
 const GAME_SERVER = import.meta.env.VITE_GAME_SERVER || "https://coho.mabus.ai";
 
@@ -48,8 +49,8 @@ export async function authenticateWithMatrix(
   return res.json();
 }
 
-/** Build the game client URL with the auth token embedded */
+/** Build the game client URL. The token travels after "#", never in "?" (see game-url.ts). */
 export function buildGameUrl(token: string): string {
   const base = import.meta.env.VITE_GAME_CLIENT || GAME_SERVER;
-  return `${base}?matrixToken=${encodeURIComponent(token)}`;
+  return buildGameUrlFor(base, token);
 }
